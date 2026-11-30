@@ -145,3 +145,7 @@ Avec le serveur MCP actif, lancer `python -m unittest discover -v`. Les tests co
 - [LangGraph Studio](https://docs.langchain.com/langsmith/studio) et [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector).
 - [Nœud MCP Client Tool de n8n](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/).
 - Vidéos de l’énoncé : [LangChain](https://www.youtube.com/watch?v=Py_pgBfIbu0), [RAG](https://www.youtube.com/watch?v=knU0fSNOo9M), [bases de LangGraph](https://www.youtube.com/watch?v=RVUyZ9yVthk), [RAG LangGraph](https://www.youtube.com/watch?v=LTVHV8JLY8E), [MCP](https://www.youtube.com/watch?v=Uv68wa74uv0).
+
+## Vérification du dépôt
+
+La vérification GitHub démarre les serveurs MCP et LangGraph, exécute les 17 tests automatisés, rejoue trois parcours via l’API utilisée par Studio et interroge le catalogue des outils avec MCP Inspector. Les tests LangChain utilisent des réponses de modèle scénarisées et les tests MCP passent réellement par HTTP. Le workflow n8n est fourni dans `n8n/agent_sav.json`. Son exécution interactive utilise les identifiants du fournisseur de modèle configurés dans n8n.
