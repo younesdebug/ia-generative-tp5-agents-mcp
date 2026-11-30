@@ -16,5 +16,14 @@ jobs:
           MPLBACKEND: module://matplotlib_inline.backend_inline
           OMP_NUM_THREADS: '2'
         run: |
-          python -m pip install -e .
+          python -m pip install -e ".[studio]"
+          cp .env.example .env
+          python -m sav.server >/tmp/sav-mcp.log 2>&1 &
+          langgraph dev --no-browser >/tmp/sav-studio.log 2>&1 &
+          for attempt in {1..60}; do
+            if curl -fsS http://127.0.0.1:2024/ok >/dev/null && curl -sS http://127.0.0.1:8000/mcp >/dev/null; then break; fi
+            sleep 1
+          done
           python -m unittest discover -v
+          python verifier_studio.py
+          npx --yes @modelcontextprotocol/inspector --cli http://127.0.0.1:8000/mcp --transport http --method tools/list
