@@ -1,0 +1,6 @@
+[
+ {"id":"PX-p12-F3","modele":"PX-200","page":12,"figure":"F3","image":"papier.png","titre":"Voyant papier clignotant","termes":["papier","feuille","bac","alimentation","f3"],"texte":"Le pictogramme en forme de feuille clignote quand le bac est vide ou mal engagé. Rechargez le bac en papier, poussez-le jusqu’en butée puis appuyez une fois sur Reprendre."},
+ {"id":"PX-p13-F4","modele":"PX-200","page":13,"figure":"F4","image":"encre.png","titre":"Voyant encre clignotant","termes":["encre","goutte","cartouche","f4"],"texte":"La goutte clignotante signale une cartouche presque vide. Vérifiez le niveau affiché dans le menu Consommables et préparez une cartouche de remplacement."},
+ {"id":"PX-p18","modele":"PX-200","page":18,"figure":null,"image":null,"titre":"Connexion au réseau sans fil","termes":["wifi","ssid","reseau","connexion","routeur"],"texte":"Ouvrez Réglages puis Réseau et Assistant Wi-Fi. Sélectionnez le nom du réseau et saisissez son mot de passe sur l’imprimante."},
+ {"id":"PX-p21","modele":"PX-200","page":21,"figure":null,"image":null,"titre":"Mode recto verso","termes":["recto","verso","duplex"],"texte":"Dans les préférences d’impression, ouvrez Mise en page et activez Recto verso. Choisissez le bord long pour un document relié comme un livre."}
+]

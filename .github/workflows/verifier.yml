@@ -1,0 +1,20 @@
+name: Vérification du TP
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exécuter les expériences
+        env:
+          MPLBACKEND: module://matplotlib_inline.backend_inline
+          OMP_NUM_THREADS: '2'
+        run: |
+          python -m pip install -e .
+          python -m unittest discover -v

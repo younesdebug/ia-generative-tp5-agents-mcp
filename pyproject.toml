@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tp-agents-sav"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain>=1.0,<2", "langgraph>=1.0,<2", "langchain-openai>=1.0,<2",
+  "langchain-mcp-adapters>=0.1.14,<0.3", "mcp>=1.24,<2",
+  "langchain-community>=0.4,<0.5", "langchain-experimental>=0.4,<0.5",
+  "langchain-tavily>=0.2,<0.3", "ddgs>=9,<10", "duckduckgo-search>=8,<9",
+  "Pillow>=10", "python-dotenv>=1", "streamlit>=1.45,<2"
+]
+[project.optional-dependencies]
+studio = ["langgraph-cli[inmem]>=0.4,<1"]
+
+[tool.setuptools]
+packages = ["sav"]
+[tool.setuptools.package-data]
+sav = ["data/*"]

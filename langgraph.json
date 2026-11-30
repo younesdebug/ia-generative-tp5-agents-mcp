@@ -1,0 +1,9 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "bases": "./sav/bases.py:graph",
+    "rag": "./sav/rag_graph.py:graph",
+    "sav": "./sav/synthese.py:graph"
+  },
+  "env": ".env"
+}

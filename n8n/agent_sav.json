@@ -1,0 +1,110 @@
+{
+  "name": "TP SAV · Agent MCP HTTP",
+  "nodes": [
+    {
+      "id": "a570479b-bb5e-4e64-9a0e-0f64b77dd20d",
+      "name": "Chat",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "webhookId": "6b18d122-9f12-4ffc-86ca-46f40c3ba1d9"
+    },
+    {
+      "id": "a7a6fa16-d62a-4f9e-9425-4942c9fc7a31",
+      "name": "Agent SAV",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "systemMessage": "Réponds en français. Utilise lister_manuels pour le catalogue et rag_multimodal pour le dépannage. Transmets la référence photo si présente et cite la page et la figure."
+        }
+      }
+    },
+    {
+      "id": "452c9fbb-df54-4430-9fc3-22283c096aa4",
+      "name": "Modèle OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        220
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c0dadb43-2006-45ec-9bb3-0f7245019fc8",
+      "name": "Manuels MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        500,
+        220
+      ],
+      "parameters": {
+        "endpointUrl": "http://127.0.0.1:8000/mcp",
+        "serverTransport": "httpStreamable",
+        "authentication": "none",
+        "include": "all",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Chat": {
+      "main": [
+        [
+          {
+            "node": "Agent SAV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modèle OpenAI": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent SAV",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manuels MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agent SAV",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
